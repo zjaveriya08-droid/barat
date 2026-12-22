@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinza & Hammad | Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#260b14;color:#f5e8ca;
+ font-family:'Cormorant Garamond',serif;
+ min-height:100vh;display:grid;place-items:center;
+ padding:18px;
+}
+:root{--wine:#651c30;--gold:#c9a66b;--ivory:#fff8eb}
+#app{width:min(100%,480px);min-height:650px;position:relative}
+.page{
+ display:none;min-height:650px;position:relative;
+ background:var(--ivory);color:#572033;
+ border:2px solid var(--gold);outline:1px solid var(--gold);
+ outline-offset:-10px;padding:38px 25px;text-align:center;
+ overflow:hidden;animation:appear .8s ease;
+}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.frame{
+ position:absolute;inset:17px;border:1px solid #c9a66b;
+ pointer-events:none;
+}
+.ornament{color:var(--gold);font-size:23px;letter-spacing:7px;margin:17px}
+.kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#927044}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+h1.script{font-size:64px;line-height:1.15}
+h2.script{font-size:46px}
+.serif{font-family:'Playfair Display',serif}
+p{line-height:1.55}
+.goldline{width:100px;height:1px;background:var(--gold);margin:18px auto}
+button{
+ border:1px solid var(--gold);background:var(--wine);
+ color:var(--ivory);padding:12px 25px;
+ font-family:'Cormorant Garamond',serif;font-size:17px;
+ letter-spacing:2px;cursor:pointer;margin-top:22px;
+}
+button:hover{background:#812b42}
+.small{font-size:15px}
+.envelope-page{
+ background:#310d1b;outline:none;border:1px solid var(--gold);
+}
+.envelope-wrap{width:100%;max-width:340px;height:230px;position:relative;cursor:pointer}
+.envelope{
+ position:absolute;inset:0;background:#681d32;
+ box-shadow:0 20px 40px #0007;
+ border:1px solid #bd985d;
+}
+.envelope:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(145deg,transparent 49.7%,#8b3549 50%),
+ linear-gradient(215deg,transparent 49.7%,#79263b 50%);
+}
+.flap{
+ position:absolute;inset:0;background:#812b43;
+ clip-path:polygon(0 0,100% 0,50% 62%);
+ transform-origin:top;transition:transform 1.2s ease;z-index:2;
+}
+.seal{
+ position:absolute;z-index:3;left:50%;top:49%;
+ transform:translate(-50%,-50%);
+ width:67px;height:67px;border-radius:50%;
+ background:radial-gradient(circle,#e4cc96,#b58a4e);
+ border:3px double #f5e6c3;color:#641b30;
+ display:grid;place-items:center;font:25px 'Great Vibes',cursive;
+ box-shadow:0 4px 12px #0005;
+ transition:opacity .5s;
+}
+.envelope-page.open .flap{transform:rotateX(180deg)}
+.envelope-page.open .seal{opacity:0}
+.envelope-hint{margin-top:35px;letter-spacing:4px;font-size:12px;color:#e4cc96}
+#scratch{
+ width:100%;height:115px;border:1px solid var(--gold);
+ touch-action:none;cursor:crosshair;
+}
+.scratch-box{position:relative;width:100%;margin-top:25px}
+.scratch-text{
+ position:absolute;inset:0;display:grid;place-items:center;
+ font:35px 'Playfair Display',serif;color:#70223a;
+ pointer-events:none;
+}
+.date-label{font-size:12px;letter-spacing:4px}
+.count{display:flex;gap:10px;margin:25px 0}
+.count div{flex:1;border:1px solid var(--gold);padding:12px 4px}
+.count strong{display:block;font-size:25px}
+.count span{font-size:11px;letter-spacing:1px}
+.venue-name{font:35px 'Great Vibes',cursive;margin:15px 0}
+.maplink{color:#70223a;text-decoration:none;border-bottom:1px solid var(--gold);margin-top:15px}
+.names{font-size:17px;line-height:1.7}
+@media(max-width:390px){
+ #app{min-height:600px}
+ .page{min-height:600px;padding:30px 20px}
+ h1.script{font-size:52px}
+}
+</style>
+</head>
+
+<body>
+<main id="app">
+
+<!-- 1: ENVELOPE ONLY -->
+<section class="page envelope-page active" id="p1">
+ <div class="envelope-wrap" onclick="openEnvelope()">
+  <div class="envelope"></div>
+  <div class="flap"></div>
+  <div class="seal">K & H</div>
+ </div>
+ <div class="envelope-hint" id="hint">TAP TO OPEN</div>
+</section>
+
+<!-- 2: MAIN INVITATION -->
+<section class="page" id="p2">
+ <div class="frame"></div>
+ <p class="kicker">بسم الله الرحمن الرحيم</p>
+ <p class="small" style="margin-top:10px">
+ In the name of Allah, the Most Gracious, the Most Merciful
+ </p>
+ <div class="ornament">✧ ❧ ✧</div>
+ <p class="serif small">Mr. & Mrs. Ch Riaz Ahmed Bhatti</p>
+ <p class="small" style="margin-top:10px">request the honour of your presence at the</p>
+ <p class="script" style="font-size:40px;margin:14px">Barat Ceremony</p>
+ <p class="small">of their beloved daughter</p>
+ <h1 class="script">Kinza Riaz</h1>
+ <div class="goldline"></div>
+ <p class="small">with</p>
+ <h2 class="script">M. Hammad Yaseen</h2>
+ <p class="small" style="margin-top:10px">
+ S/o Mr. & Mrs. Ch Yaseen Sulehri
+ </p>
+ <div class="ornament">❧ ✧ ❧</div>
+ <button onclick="show(3)">CONTINUE</button>
+</section>
+
+<!-- 3: SCRATCH DATE REVEAL -->
+<section class="page" id="p3">
+ <div class="frame"></div>
+ <p class="kicker">A SPECIAL DAY AWAITS</p>
+ <div class="ornament">✧ ❀ ✧</div>
+ <h2 class="script">Reveal the Date</h2>
+ <p class="small">Gently scratch to discover the wedding date</p>
+ <div class="scratch-box">
+  <div class="scratch-text">16 January 2027</div>
+  <canvas id="scratch"></canvas>
+ </div>
+ <button onclick="show(4)">CONTINUE</button>
+</section>
+
+<!-- 4: COUNTDOWN -->
+<section class="page" id="p4">
+ <div class="frame"></div>
+ <p class="kicker">THE COUNTDOWN BEGINS</p>
+ <div class="ornament">✧ ❀ ✧</div>
+ <h1 class="script">16 January 2027</h1>
+ <p class="serif" style="margin-top:15px">BARAT</p>
+ <div class="count">
+  <div><strong id="days">--</strong><span>DAYS</span></div>
+  <div><strong id="hours">--</strong><span>HOURS</span></div>
+  <div><strong id="minutes">--</strong><span>MINUTES</span></div>
+  <div><strong id="seconds">--</strong><span>SECONDS</span></div>
+ </div>
+ <p class="small">Your presence will make our day special.</p>
+ <button onclick="show(5)">VENUE DETAILS</button>
+</section>
+
+<!-- 5: VENUE -->
+<section class="page" id="p5">
+ <div class="frame"></div>
+ <p class="kicker">WE AWAIT YOUR PRESENCE</p>
+ <div class="ornament">✧ ❀ ✧</div>
+ <h1 class="script">The Venue</h1>
+ <div class="goldline"></div>
+ <p class="venue-name">MashAllah Marriage Hall</p>
+ <p class="serif">Dhamthal</p>
+ <div class="goldline"></div>
+ <p class="small">ARRIVAL</p>
+ <h2 class="script">5:00 PM</h2>
+ <p class="small" style="margin-top:15px">DINNER</p>
+ <h2 class="script">7:00 PM</h2>
+ <button onclick="show(6)">GET DIRECTIONS</button>
+</section>
+
+<!-- 6: DIRECTIONS -->
+<section class="page" id="p6">
+ <div class="frame"></div>
+ <p class="kicker">JOIN US IN CELEBRATION</p>
+ <div class="ornament">✧ ❀ ✧</div>
+ <h1 class="script">Find Us</h1>
+ <p class="venue-name">MashAllah Marriage Hall</p>
+ <p>Dhamthal</p>
+ <p class="small" style="margin-top:20px">
+ We look forward to welcoming you.
+ </p>
+ <a class="maplink" target="_blank"
+ href="https://www.google.com/maps/search/?api=1&query=MashAllah+Marriage+Hall+Dhamthal">
+ OPEN GOOGLE MAPS ↗
+ </a>
+ <button onclick="show(7)">FINAL PAGE</button>
+</section>
+
+<!-- 7: CLOSING -->
+<section class="page" id="p7">
+ <div class="frame"></div>
+ <p class="kicker">WITH LOVE & PRAYERS</p>
+ <div class="ornament">✧ ❀ ✧</div>
+ <h1 class="script">Looking Forward</h1>
+ <div class="goldline"></div>
+
+ <p class="names">
+ <strong>Ch. Nazir Ahmed Bhatti (Late)</strong><br>
+ Mrs. Nazir Ahmed Bhatti
+ </p>
+
+ <div class="ornament">❧</div>
+
+ <p class="names">
+ Umer Riaz · Sameer Sajjad · Ali Riaz<br>
+ Rehan Sajjad · M. Ayan · M. Sohan<br>
+ Atif Sajjad · Abubakar Naseer<br>
+ Zeeshan Shahbaz
+ </p>
+
+ <div class="ornament">✧ K & H ✧</div>
+ <h2 class="script">Kinza & Hammad</h2>
+ <p class="small" style="margin-top:15px">
+ Your prayers, blessings and presence will make this celebration unforgettable.
+ </p>
+ <p class="kicker" style="margin-top:25px">16 JANUARY 2027</p>
+</section>
+
+</main>
+
+<script>
+let current=1;
+
+function show(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ current=n;
+ if(n===3) setupScratch();
+}
+
+function openEnvelope(){
+ const p=document.getElementById('p1');
+ if(p.classList.contains('open'))return;
+ p.classList.add('open');
+ document.getElementById('hint').style.display='none';
+ setTimeout(()=>show(2),1250);
+}
+
+function setupScratch(){
+ const canvas=document.getElementById('scratch');
+ const ctx=canvas.getContext('2d');
+ if(canvas.dataset.ready)return;
+ canvas.dataset.ready='yes';
+
+ const rect=canvas.getBoundingClientRect();
+ canvas.width=rect.width*devicePixelRatio;
+ canvas.height=rect.height*devicePixelRatio;
+ ctx.scale(devicePixelRatio,devicePixelRatio);
+ ctx.fillStyle='#9b7651';
+ ctx.fillRect(0,0,rect.width,rect.height);
+ ctx.fillStyle='#f0d9ad';
+ ctx.font='16px Georgia';
+ ctx.textAlign='center';
+ ctx.fillText('SCRATCH HERE',rect.width/2,rect.height/2+5);
+
+ let drawing=false;
+ function erase(e){
+  if(!drawing)return;
+  const r=canvas.getBoundingClientRect();
+  const x=e.clientX-r.left,y=e.clientY-r.top;
+  ctx.globalCompositeOperation='destination-out';
+  ctx.beginPath();
+  ctx.arc(x,y,23,0,Math.PI*2);
+  ctx.fill();
+ }
+ canvas.addEventListener('pointerdown',e=>{
+  drawing=true;canvas.setPointerCapture(e.pointerId);erase(e);
+ });
+ canvas.addEventListener('pointermove',erase);
+ canvas.addEventListener('pointerup',()=>drawing=false);
+}
+
+const target=new Date('2027-01-16T17:00:00+05:00').getTime();
+function countdown(){
+ const diff=Math.max(0,target-Date.now());
+ document.getElementById('days').textContent=Math.floor(diff/86400000);
+ document.getElementById('hours').textContent=Math.floor(diff/3600000)%24;
+ document.getElementById('minutes').textContent=Math.floor(diff/60000)%60;
+ document.getElementById('seconds').textContent=Math.floor(diff/1000)%60;
+}
+countdown();
+setInterval(countdown,1000);
+</script>
+</body>
+</html>
